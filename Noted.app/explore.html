@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - Noted</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Watermark -->
+    <div class="watermark">Developed By Rashal Sekh</div>
+
+    <div class="explore-section">
+        <div class="section-header">
+            <h2 class="section-title">Explore Notes</h2>
+        </div>
+        
+        <div class="search-section">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="exploreSearchInput" placeholder="Search notes by title...">
+                <button class="search-clear" id="searchClear" style="display: none;" onclick="clearSearch()">&times;</button>
+            </div>
+        </div>
+        
+        <div class="search-results">
+            <div class="search-stats" id="searchStats" style="margin-bottom: 20px; font-size: 14px; opacity: 0.7; display: none;"></div>
+            
+            <div class="search-notes-grid" id="searchNotesGrid">
+                <div class="search-empty-state" style="text-align: center; padding: 60px 20px; opacity: 0.6;">
+                    <span style="font-size: 48px; display: block; margin-bottom: 16px;">🔍</span>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">Search Your Notes</h3>
+                    <p style="font-size: 14px; opacity: 0.8;">Type in the search box to find notes by title</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='index.html'">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='notes.html'">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Notes</span>
+        </div>
+        <div class="nav-item active">
+            <span class="nav-icon">🔍</span>
+            <span class="nav-label">Explore</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='profile.html'">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Profile</span>
+        </div>
+    </nav>
+    
+    <script src="notes-manager.js"></script>
+    <script>
+        // Search functionality
+        let allNotes = [];
+        let searchTimeout;
+        
+        // Initialize search when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeExploreSearch();
+        });
+        
+        function initializeExploreSearch() {
+            allNotes = getAllNotes();
+            
+            const searchInput = document.getElementById('exploreSearchInput');
+            const searchClear = document.getElementById('searchClear');
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.trim();
+                
+                if (query) {
+                    searchClear.style.display = 'block';
+                } else {
+                    searchClear.style.display = 'none';
+                }
+                
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    performSearch(query);
+                }, 300);
+            });
+        }
+        
+        function performSearch(query) {
+            const searchGrid = document.getElementById('searchNotesGrid');
+            const searchStats = document.getElementById('searchStats');
+            
+            if (!query) {
+                searchGrid.innerHTML = `
+                    <div class="search-empty-state" style="text-align: center; padding: 60px 20px; opacity: 0.6;">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">🔍</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">Search Your Notes</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Type in the search box to find notes by title</p>
+                    </div>
+                `;
+                searchStats.style.display = 'none';
+                return;
+            }
+            
+            const results = allNotes.filter(note => 
+                note.title.toLowerCase().includes(query.toLowerCase()) ||
+                note.content.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            searchStats.textContent = `Found ${results.length} note${results.length !== 1 ? 's' : ''} matching "${query}"`;
+            searchStats.style.display = 'block';
+            
+            if (results.length === 0) {
+                searchGrid.innerHTML = `
+                    <div class="no-results">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">🔍</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">No notes found</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Try searching with different keywords</p>
+                    </div>
+                `;
+            } else {
+                searchGrid.innerHTML = results.map(note => {
+                    const highlightedTitle = highlightSearchTerm(note.title, query);
+                    const highlightedContent = highlightSearchTerm(note.preview || note.content.substring(0, 150), query);
+                    const tagsHTML = note.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+                    const timeAgo = getTimeAgo(new Date(note.date));
+                    
+                    let noteHTML = '';
+                    if (note.type === 'photo' && note.image) {
+                        noteHTML = `
+                            <div class="note-card photo-note-card" data-note-id="${note.id}">
+                                <img src="${note.image}" alt="${note.title}" class="note-image">
+                                <div class="note-header">
+                                    <h3 class="note-title">${highlightedTitle}</h3>
+                                    <span class="note-date">${timeAgo}</span>
+                                </div>
+                                <p class="note-preview">${highlightedContent}</p>
+                                <div class="note-tags">${tagsHTML}</div>
+                            </div>
+                        `;
+                    } else if (note.type === 'voice' && note.audio) {
+                        noteHTML = `
+                            <div class="note-card voice-note-card" data-note-id="${note.id}">
+                                <audio controls class="note-audio" preload="none">
+                                    <source src="${note.audio}" type="audio/wav">
+                                    Your browser does not support audio playback.
+                                </audio>
+                                <div class="note-header">
+                                    <h3 class="note-title">${highlightedTitle}</h3>
+                                    <span class="note-date">${timeAgo}</span>
+                                </div>
+                                <p class="note-preview">${highlightedContent}</p>
+                                <div class="note-tags">${tagsHTML}</div>
+                            </div>
+                        `;
+                    } else {
+                        noteHTML = `
+                            <div class="note-card" data-note-id="${note.id}">
+                                <div class="note-header">
+                                    <h3 class="note-title">${highlightedTitle}</h3>
+                                    <span class="note-date">${timeAgo}</span>
+                                </div>
+                                <p class="note-preview">${highlightedContent}</p>
+                                <div class="note-tags">${tagsHTML}</div>
+                            </div>
+                        `;
+                    }
+                    
+                    return noteHTML;
+                }).join('');
+            }
+        }
+        
+        function highlightSearchTerm(text, searchTerm) {
+            if (!searchTerm) return text;
+            
+            const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return text.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+        
+        function clearSearch() {
+            const searchInput = document.getElementById('exploreSearchInput');
+            const searchClear = document.getElementById('searchClear');
+            
+            searchInput.value = '';
+            searchClear.style.display = 'none';
+            performSearch('');
+            searchInput.focus();
+        }
+    </script>
+</body>
+</html>

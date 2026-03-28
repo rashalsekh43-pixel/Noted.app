@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Noted</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Watermark -->
+    <div class="watermark">Developed By Rashal Sekh</div>
+
+    <div class="profile-section">
+        <div class="section-header">
+            <h2 class="section-title">Profile</h2>
+        </div>
+        
+        <div class="profile-container">
+            <!-- Profile Picture Section -->
+            <div class="profile-picture-section">
+                <div class="profile-picture-container">
+                    <div class="profile-picture" id="profilePicture">
+                        <span class="profile-placeholder">👤</span>
+                    </div>
+                    <button class="change-picture-btn" onclick="changePicture()">
+                        <span>📷</span>
+                        <span>Change Picture</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Profile Form -->
+            <div class="profile-form">
+                <div class="form-group">
+                    <label class="form-label" for="userName">Name</label>
+                    <input type="text" id="userName" class="form-input" placeholder="Enter your name...">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="userEmail">Email (Optional)</label>
+                    <input type="email" id="userEmail" class="form-input" placeholder="Enter your email...">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="userBio">Bio (Optional)</label>
+                    <textarea id="userBio" class="form-input form-textarea" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-primary" onclick="saveProfile()">Save Profile</button>
+                    <button type="button" class="btn-secondary" onclick="clearProfile()">Clear</button>
+                </div>
+            </div>
+            
+            <!-- Profile Stats -->
+            <div class="profile-stats">
+                <h3 class="stats-title">Your Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalNotesCount">0</div>
+                        <div class="stat-label">Total Notes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="todayNotesCount">0</div>
+                        <div class="stat-label">Notes Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalTagsCount">0</div>
+                        <div class="stat-label">Tags Used</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hidden file input for profile picture -->
+    <input type="file" id="profilePictureInput" accept="image/*" style="display: none;">
+    
+    <script>
+        // Profile management functions
+        let currentProfileData = {
+            name: '',
+            email: '',
+            bio: '',
+            picture: null
+        };
+        
+        // Load profile data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfile();
+            updateProfileStats();
+        });
+        
+        function loadProfile() {
+            const savedProfile = localStorage.getItem('userProfile');
+            if (savedProfile) {
+                currentProfileData = JSON.parse(savedProfile);
+                
+                // Update form fields
+                document.getElementById('userName').value = currentProfileData.name || '';
+                document.getElementById('userEmail').value = currentProfileData.email || '';
+                document.getElementById('userBio').value = currentProfileData.bio || '';
+                
+                // Update profile picture
+                if (currentProfileData.picture) {
+                    const profilePicture = document.getElementById('profilePicture');
+                    profilePicture.innerHTML = `<img src="${currentProfileData.picture}" alt="Profile Picture">`;
+                }
+            }
+        }
+        
+        function saveProfile() {
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const bio = document.getElementById('userBio').value.trim();
+            
+            if (!name) {
+                showNotification('Please enter your name');
+                return;
+            }
+            
+            currentProfileData = {
+                name: name,
+                email: email,
+                bio: bio,
+                picture: currentProfileData.picture
+            };
+            
+            localStorage.setItem('userProfile', JSON.stringify(currentProfileData));
+            showNotification('Profile saved successfully!');
+        }
+        
+        function clearProfile() {
+            if (confirm('Are you sure you want to clear your profile?')) {
+                currentProfileData = {
+                    name: '',
+                    email: '',
+                    bio: '',
+                    picture: null
+                };
+                
+                localStorage.removeItem('userProfile');
+                
+                // Clear form fields
+                document.getElementById('userName').value = '';
+                document.getElementById('userEmail').value = '';
+                document.getElementById('userBio').value = '';
+                
+                // Reset profile picture
+                const profilePicture = document.getElementById('profilePicture');
+                profilePicture.innerHTML = '<span class="profile-placeholder">👤</span>';
+                
+                showNotification('Profile cleared');
+            }
+        }
+        
+        function changePicture() {
+            document.getElementById('profilePictureInput').click();
+        }
+        
+        // Handle profile picture upload
+        document.getElementById('profilePictureInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    showNotification('Image size should be less than 5MB');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageData = e.target.result;
+                    currentProfileData.picture = imageData;
+                    
+                    // Update profile picture display
+                    const profilePicture = document.getElementById('profilePicture');
+                    profilePicture.innerHTML = `<img src="${imageData}" alt="Profile Picture">`;
+                    
+                    showNotification('Profile picture updated! Don\'t forget to save.');
+                };
+                reader.readAsDataURL(file);
+            }
+            // Reset input
+            this.value = '';
+        });
+        
+        function updateProfileStats() {
+            const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+            const today = new Date();
+            const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            
+            const todayNotes = notes.filter(note => {
+                const noteDate = new Date(note.date);
+                return noteDate >= todayStart;
+            }).length;
+            
+            const allTags = new Set();
+            notes.forEach(note => {
+                note.tags.forEach(tag => allTags.add(tag));
+            });
+            
+            document.getElementById('totalNotesCount').textContent = notes.length;
+            document.getElementById('todayNotesCount').textContent = todayNotes;
+            document.getElementById('totalTagsCount').textContent = allTags.size;
+        }
+        
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--gradient-primary);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 600;
+                z-index: 3000;
+                box-shadow: var(--shadow-glow);
+                opacity: 0;
+                transition: var(--transition);
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateX(-50%) translateY(0)';
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(-50%) translateY(-20px)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+
+    <nav class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='index.html'">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='notes.html'">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Notes</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='explore.html'">
+            <span class="nav-icon">🔍</span>
+            <span class="nav-label">Explore</span>
+        </div>
+        <div class="nav-item active">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Profile</span>
+        </div>
+    </nav>
+</body>
+</html>

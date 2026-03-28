@@ -1,0 +1,4134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Noted - Smart Digital Notes</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#0f0f23">
+    <meta name="description" content="Transform your thoughts into organized digital notes with powerful features and seamless sync">
+    <meta name="keywords" content="digital notes, productivity, organization, smart notes, note management">
+    
+    <!-- Apple Mobile Web App Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Noted">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzY2N2VlYSIgcng9IjQwIi8+PHRleHQgeD0iOTAiIHk9IjEwNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNzIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0Pjwvc3ZnPg==">
+    <link rel="apple-touch-startup-image" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwZjBmMjMiLz48c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzFhMWEyZSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2MjEzZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMzUwIiByPSI0MCIgZmlsbD0iIzY2N2VlYSIvPjx0ZXh0IHg9IjIwMCIgeT0iNDIwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2U0ZTRlNyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Tm90ZWQ8L3RleHQ+PC9zdmc+">
+    
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileColor" content="#0f0f23">
+    <meta name="msapplication-TileImage" content="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0Ij48cmVjdCB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjE0NCIgZmlsbD0iIzY2N2VlYSIvPjx0ZXh0IHg9IjcyIiB5PSI4NSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0Pjwvc3ZnPg==">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiTm90ZWQgLSBOb3RlIFRha2luZyBBcHAiLCJzaG9ydF9uYW1lIjoiTm90ZWQiLCJzdGFydF91cmwiOiIvIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJ0aGVtZV9jb2xvciI6IiMwZjBmMjMiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiIzBmMGYyMyIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQiLCJjYXRlZ29yaWVzIjpbInByb2R1Y3Rpdml0eSIsInV0aWxpdGllcyJdLCJkZXNjcmlwdGlvbiI6IlNpbXBsZSBub3RlLXRha2luZyBhcHAiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0l5TlRZaUlHaGxhV2RvZEQwaU1qVTJJajQ4Y21WamRDQjNhV1IwYUQwaU1qVTJJaUJvWldsbmFIUTlJakkxTmlJZ1ptbHNiRDBpSXpNMk56VmxaV0VpSUhKNFBTSXlOQ0l2UGp4eVpXTjBJSGRwWkhSb1BTSXlOVFlpSUdobGFXZG9kRDBpTWpVMklpQm1hV3hzUFNKamJHbHlaV0Z5UjNKaFpHbGxiblFpTHo0OGRHVjRkQ0I0UFNJeE1qZ2lJSGs5SWpFMk1DSWdabTl1ZEMxbVlXMXBiSGs5SW5OaGJuTXRjMlZ5YVdZaUlHWnZiblF0YzJsNlpUMGlOalFpSUdadmJuUXRkMlZwWjJoMFBTSTNNREFpSUdacGJHdzlJbmRvYVhSbElpQjBaWGgwTFdGdVkyaHZjajFpYldsa1pHeGxJajVPUEM5MFpYaDBQand2YzNablBnPT0iLCJzaXplcyI6IjI1NngyNTYiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9LHsic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0l6TWpBaUlHaGxhV2RvZEQwaU16SXdJajQ4Y21WamRDQjNhV1IwYUQwaU16SXdJaUJvWldsbmFIUTlJak15TUNJZ1ptbHNiRDBpSXpNMk56VmxaV0VpSUhKNFBTSXpNQ0l2UGp4eVpXTjBJSGRwWkhSb1BTSXpNakFpSUdobGFXZG9kRDBpTXpJd0lpQm1hV3hzUFNKamJHbHlaV0Z5UjNKaFpHbGxiblFpTHo0OGRHVjRkQ0I0UFNJeE5qQWlJSGs5SWpJd01DSWdabTl1ZEMxbVlXMXBiSGs5SW5OaGJuTXRjMlZ5YVdZaUlHWnZiblF0YzJsNlpUMGlPREFpSUdadmJuUXRkMlZwWjJoMFBTSTNNREFpSUdacGJHdzlJbmRvYVhSbElpQjBaWGgwTFdGdVkyaHZjajFpYldsa1pHeGxJajVPUEM5MFpYaDBQand2YzNablBnPT0iLCJzaXplcyI6IjMyMHgzMjAiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9LHsic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0l4T0RBaUlHaGxhV2RvZEQwaU1UZ3dJajQ4Y21WamRDQjNhV1IwYUQwaU1UZ3dJaUJvWldsbmFIUTlJakU0TUNJZ1ptbHNiRDBpSXpNMk56VmxaV0VpSUhKNFBTSXpNQ0l2UGp4eVpXTjBJSGRwWkhSb1BTSXhPREFpSUdobGFXZG9kRDBpTVRnd0lpQm1hV3hzUFNKamJHbHlaV0Z5UjNKaFpHbGxiblFpTHo0OGRHVjRkQ0I0UFNJNU1DSWdlVDBpTVRBMUlpQm1iMjUwTFdaaGJXbHNlVDBpYzJGdWN5MXpaWEpwWmlJZ1ptOXVkQzF6YVhwbFBTSTNNaUlnWm05dWRDMTNaV2xuYUhROUlqY3dNQ0lnWm1sc2JEMGlkMmhwZEdVaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlQazQ4TDNSbGVIUStQQzl6ZG1jKyIsInNpemVzIjoiMTgweDE4MCIsInR5cGUiOiJpbWFnZS9zdmcreG1sIn1dfQ==">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <style>
+        :root {
+            /* Dark Neon Glassmorphism Color Palette */
+            --primary-bg: #0F172A;
+            --secondary-bg: #1E293B;
+            --tertiary-bg: #334155;
+            --accent-bg: #f8fafc;
+            --text-primary: #E2E8F0;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --accent-primary: #7C3AED;
+            --accent-secondary: #22D3EE;
+            --accent-tertiary: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            
+            /* Glass Effects */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-hover: rgba(255, 255, 255, 0.08);
+            --glass-active: rgba(255, 255, 255, 0.12);
+            
+            /* Neon Glows */
+            --neon-purple: 0 0 20px rgba(124, 58, 237, 0.5);
+            --neon-cyan: 0 0 20px rgba(34, 211, 238, 0.5);
+            --neon-purple-strong: 0 0 30px rgba(124, 58, 237, 0.8);
+            --neon-cyan-strong: 0 0 30px rgba(34, 211, 238, 0.8);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.6);
+            --shadow-glow: var(--neon-purple);
+            --shadow-glow-hover: var(--neon-purple-strong);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #7C3AED 0%, #22D3EE 100%);
+            --gradient-secondary: linear-gradient(135deg, #22D3EE 0%, #7C3AED 100%);
+            --gradient-bg: radial-gradient(ellipse at top, #1E293B 0%, #0F172A 100%);
+            --gradient-hero: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(34, 211, 238, 0.1) 100%);
+            --gradient-overlay: linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(34, 211, 238, 0.15) 100%);
+            
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --spacing-3xl: 64px;
+            --spacing-4xl: 96px;
+            
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Blur Effects */
+            --blur-sm: blur(8px);
+            --blur-md: blur(16px);
+            --blur-lg: blur(24px);
+        }
+
+        /* Light Mode Variables */
+        [data-theme="light"] {
+            --primary-bg: #f8fafc;
+            --secondary-bg: #f1f5f9;
+            --tertiary-bg: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --glass-hover: rgba(255, 255, 255, 0.9);
+            --glass-active: rgba(255, 255, 255, 0.95);
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.2);
+            --gradient-bg: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 50%, var(--tertiary-bg) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: var(--gradient-bg);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            position: relative;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* Modern Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(34, 211, 238, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 50%);
+            z-index: -1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-full);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            backdrop-filter: blur(20px);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-lg);
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.25rem);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .cta-primary {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 18px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md), var(--neon-purple);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg), var(--neon-purple-strong);
+        }
+
+        .cta-primary:hover::before {
+            opacity: 1;
+        }
+
+        .cta-secondary {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            transition: var(--transition);
+        }
+
+        .cta-secondary:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: var(--spacing-4xl) 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-4xl);
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-hero);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-lg);
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-arrow {
+            position: absolute;
+            top: var(--spacing-lg);
+            right: var(--spacing-lg);
+            font-size: 1.2rem;
+            color: var(--accent-primary);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .feature-card:hover .feature-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            margin: var(--spacing-xl) 0;
+            backdrop-filter: blur(20px);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: var(--spacing-lg);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            text-align: center;
+            margin: var(--spacing-xl) 0;
+        }
+
+        .quick-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+            color: var(--text-primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: 16px 24px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .action-btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md), var(--neon-purple);
+        }
+
+        .action-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--neon-purple-strong);
+        }
+
+        .action-btn.primary:hover::before {
+            opacity: 1;
+        }
+
+        .action-btn.secondary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            backdrop-filter: blur(20px);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--glass-hover);
+            border-color: var(--accent-secondary);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md), 0 0 15px rgba(34, 211, 238, 0.3);
+        }
+
+        .action-btn.secondary:hover::before {
+            opacity: 1;
+        }
+
+        .action-icon {
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--spacing-md);
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-btn {
+                width: 200px;
+                justify-content: center;
+            }
+        }
+
+        .notes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .note-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .note-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .note-card:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: var(--shadow-lg), 0 0 20px rgba(124, 58, 237, 0.2);
+            border-color: rgba(124, 58, 237, 0.3);
+        }
+
+        .note-card:hover::before {
+            opacity: 1;
+        }
+
+        .note-card:active {
+            transform: translateY(0) scale(0.98);
+            transition: var(--transition-fast);
+        }
+
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        .note-title {
+            font-size: clamp(15px, 4vw, 16px);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            flex: 1;
+            margin-right: var(--spacing-md);
+            line-height: 1.3;
+        }
+
+        .note-date {
+            font-size: 12px;
+            opacity: 0.5;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .note-preview {
+            font-size: clamp(13px, 3.5vw, 14px);
+            line-height: 1.5;
+            opacity: 0.8;
+            margin-bottom: var(--spacing-lg);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .note-tags {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tag {
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--accent-primary);
+            font-size: 11px;
+            font-weight: 500;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            text-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Floating Action Buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg), var(--neon-purple);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: var(--blur-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            border-radius: 50%;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .fab:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-xl), var(--neon-purple-strong);
+        }
+
+        .fab:hover::before {
+            opacity: 1;
+        }
+
+        .fab:active {
+            transform: translateY(-1px) scale(1.02);
+            transition: all 0.1s ease;
+        }
+
+        .fab-icon {
+            font-size: 24px;
+            color: white;
+            line-height: 1;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .fab-mini {
+            width: 48px;
+            height: 48px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--blur-md);
+            box-shadow: var(--shadow-md), 0 0 15px rgba(34, 211, 238, 0.3);
+        }
+
+        .fab-mini .fab-icon {
+            font-size: 20px;
+            color: var(--accent-secondary);
+            text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+        }
+
+        .fab-mini:hover {
+            background: var(--glass-hover);
+            border-color: var(--accent-secondary);
+            box-shadow: var(--shadow-lg), var(--neon-cyan);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: var(--blur-lg);
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 var(--spacing-xl);
+            z-index: 999;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5), 0 0 30px rgba(124, 58, 237, 0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            min-width: 60px;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-overlay);
+            border-radius: var(--border-radius-md);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .nav-item.active::before {
+            opacity: 1;
+        }
+
+        .nav-item:hover::before {
+            opacity: 0.5;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: var(--font-weight-medium);
+            font-family: var(--font-family-primary);
+            color: var(--text-secondary);
+            opacity: 0.7;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            letter-spacing: var(--letter-spacing-wide);
+        }
+
+        .nav-item.active .nav-icon {
+            transform: scale(1.1);
+            color: var(--accent-primary);
+            text-shadow: 0 0 10px rgba(124, 58, 237, 0.8);
+        }
+
+        .nav-item.active .nav-label {
+            opacity: 1;
+            color: var(--accent-primary);
+            font-weight: var(--font-weight-semibold);
+            text-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
+        }
+
+        .nav-item:hover .nav-icon {
+            transform: scale(1.05);
+        }
+
+        .nav-item:hover .nav-label {
+            opacity: 0.9;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #a0a9ba;
+        }
+
+        .input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: #e0e6ed;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .input::placeholder {
+            color: #6b7280;
+        }
+
+        textarea.input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .status-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 20px 0;
+            opacity: 0.5;
+            font-size: 12px;
+        }
+
+        /* Skeleton Loading UI */
+        .skeleton {
+            background: linear-gradient(90deg, var(--glass-bg) 25%, var(--glass-hover) 50%, var(--glass-bg) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: var(--border-radius-sm);
+        }
+
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-md);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .skeleton-title {
+            height: 20px;
+            width: 70%;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .skeleton-text {
+            height: 14px;
+            width: 100%;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .skeleton-text:last-child {
+            width: 60%;
+        }
+
+        .skeleton-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-sm);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .skeleton-toggle:hover {
+            background: var(--glass-hover);
+        }
+
+        /* Loading State Toggle */
+        .loading-demo {
+            display: none;
+        }
+
+        .show-loading .notes-grid {
+            display: none;
+        }
+
+        .show-loading .loading-demo {
+            display: block;
+        }
+
+        /* Mobile-first responsive breakpoints */
+        @media (min-width: 320px) {
+            .container {
+                padding: var(--spacing-lg);
+            }
+        }
+
+        @media (min-width: 375px) {
+            .container {
+                padding: var(--spacing-xl);
+            }
+            
+            .dashboard-grid {
+                gap: var(--spacing-lg);
+            }
+        }
+
+        @media (min-width: 480px) {
+            .navbar {
+                padding: 0 var(--spacing-2xl);
+            }
+            
+            .welcome-heading {
+                font-size: 26px;
+            }
+            
+            .dashboard-card {
+                padding: var(--spacing-2xl);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 480px;
+                padding: var(--spacing-3xl);
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-xl);
+            }
+            
+            .notes-grid {
+                gap: var(--spacing-xl);
+            }
+        }
+
+        .install-prompt {
+            background: var(--gradient-overlay);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+            display: none;
+        }
+
+        .install-prompt.show {
+            display: block;
+        }
+
+        .install-btn {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            color: var(--accent-primary);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--border-radius-sm);
+            font-size: 14px;
+            margin-top: var(--spacing-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .install-btn:hover {
+            background: rgba(102, 126, 234, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .status-bar {
+            background: var(--glass-bg);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-md) var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--border-radius-full);
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+            opacity: 0.5;
+            font-size: 12px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: var(--blur-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: var(--spacing-xl);
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            width: 100%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: var(--transition);
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            padding: var(--spacing-xs);
+            border-radius: var(--border-radius-sm);
+        }
+
+        .close-btn:hover {
+            color: var(--text-primary);
+            background: var(--glass-hover);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: var(--transition);
+            backdrop-filter: var(--blur-md);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2), var(--neon-purple);
+            background: var(--glass-active);
+            transform: translateY(-1px);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 16px 24px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md), var(--neon-purple);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--neon-purple-strong);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 16px 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass-hover);
+            border-color: var(--accent-secondary);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md), 0 0 15px rgba(34, 211, 238, 0.3);
+        }
+
+        .btn-secondary:hover::before {
+            opacity: 1;
+        }
+
+        .tag-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            align-items: center;
+            padding: var(--spacing-sm);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            min-height: 48px;
+            transition: var(--transition);
+        }
+
+        .tag-input-container:focus-within {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .tag-item {
+            background: rgba(102, 126, 234, 0.2);
+            color: #a5b4fc;
+            font-size: 12px;
+            font-weight: 500;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .tag-remove {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .tag-input {
+            flex: 1;
+            min-width: 100px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .tag-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Search functionality styles */
+        .search-clear {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            padding: var(--spacing-xs);
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+            margin-left: var(--spacing-sm);
+        }
+
+        .search-clear:hover {
+            color: var(--text-primary);
+            background: var(--glass-hover);
+        }
+
+        .search-results {
+            margin-top: var(--spacing-2xl);
+        }
+
+        .search-notes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .search-highlight {
+            background: rgba(102, 126, 234, 0.3);
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0.6;
+        }
+
+        /* Photo Note Styles */
+        .photo-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .photo-option {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: var(--spacing-2xl);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .photo-option:hover {
+            background: var(--glass-hover);
+            transform: translateY(-3px);
+            border-color: var(--accent-secondary);
+            box-shadow: var(--shadow-lg), 0 0 20px rgba(34, 211, 238, 0.3);
+        }
+
+        .photo-option:hover::before {
+            opacity: 1;
+        }
+
+        .option-icon {
+            font-size: 32px;
+            margin-bottom: var(--spacing-md);
+            display: block;
+        }
+
+        .option-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-primary);
+        }
+
+        .option-desc {
+            font-size: 13px;
+            opacity: 0.7;
+            color: var(--text-secondary);
+        }
+
+        .photo-preview {
+            width: 100%;
+            height: 200px;
+            background: var(--glass-bg);
+            border: 2px dashed var(--glass-border);
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+        }
+
+        .photo-preview .photo-actions {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .photo-action-btn {
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .photo-action-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        .photo-note-card {
+            position: relative;
+        }
+
+        .photo-note-card .note-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        @media (max-width: 480px) {
+            .photo-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Organize Section Styles */
+        .organize-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+            padding: var(--spacing-xl);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            backdrop-filter: var(--blur-md);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .control-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .control-select {
+            padding: 12px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+        }
+
+        .control-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2), var(--neon-purple);
+            transform: translateY(-1px);
+        }
+
+        .control-select:hover {
+            background: var(--glass-hover);
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+        }
+
+        .tags-section {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .tags-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tags-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .tag-filter-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .tag-filter-item:hover {
+            background: var(--glass-hover);
+            transform: translateY(-1px);
+        }
+
+        .tag-filter-item.active {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .tag-count {
+            background: var(--glass-active);
+            padding: 2px 6px;
+            border-radius: var(--border-radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stats-section {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .stats-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            backdrop-filter: var(--blur-md);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        .organized-notes {
+            margin-top: var(--spacing-2xl);
+        }
+
+        .organized-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .organized-title {
+            font-size: 18px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: var(--spacing-xs);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-xs);
+        }
+
+        .view-btn {
+            background: none;
+            border: none;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .view-btn.active {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .view-btn:hover:not(.active) {
+            background: var(--glass-hover);
+            color: var(--text-primary);
+        }
+
+        .organized-notes-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .organized-notes-grid.list-view .note-card {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .organized-notes-grid.list-view .note-image {
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+        }
+
+        .organized-notes-grid.list-view .note-content {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .organize-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Recent Notes Section Styles */
+        .recent-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .recent-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .recent-stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            backdrop-filter: var(--blur-md);
+            transition: var(--transition);
+        }
+
+        .recent-stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .recent-stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .recent-stat-label {
+            font-size: 12px;
+            opacity: 0.7;
+            font-weight: 500;
+        }
+
+        .recent-timeline {
+            margin-top: var(--spacing-2xl);
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .timeline-container {
+            position: relative;
+        }
+
+        .timeline-group {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .timeline-date {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-md);
+            padding-left: var(--spacing-lg);
+            position: relative;
+        }
+
+        .timeline-date::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .timeline-notes {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            margin-left: var(--spacing-lg);
+            padding-left: var(--spacing-lg);
+            border-left: 2px solid var(--glass-border);
+        }
+
+        .timeline-note {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-lg);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .timeline-note:hover {
+            background: var(--glass-hover);
+            transform: translateX(4px);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .timeline-note::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--glass-border);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .timeline-note:hover::before {
+            background: var(--accent-primary);
+        }
+
+        .timeline-note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .timeline-note-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            flex: 1;
+            margin-right: var(--spacing-md);
+        }
+
+        .timeline-note-time {
+            font-size: 11px;
+            opacity: 0.6;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .timeline-note-preview {
+            font-size: 13px;
+            line-height: 1.4;
+            opacity: 0.8;
+            margin-bottom: var(--spacing-sm);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .timeline-note-tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+        }
+
+        .timeline-note-tags .tag {
+            font-size: 10px;
+            padding: 2px 6px;
+        }
+
+        .timeline-note-image {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            margin-right: var(--spacing-md);
+            flex-shrink: 0;
+        }
+
+        .timeline-note.photo-note {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .timeline-note-content {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .recent-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-notes {
+                margin-left: 0;
+                padding-left: var(--spacing-md);
+            }
+        }
+
+        /* Voice Note Styles */
+        .voice-recorder {
+            text-align: center;
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .recording-status {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .status-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .status-icon {
+            font-size: 48px;
+            transition: var(--transition);
+        }
+
+        .status-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .recording-timer {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            font-family: 'Courier New', monospace;
+        }
+
+        .recording-controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .record-btn, .stop-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(20px);
+            min-width: 100px;
+            min-height: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .record-btn::before, .stop-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .record-btn:hover, .stop-btn:hover {
+            background: var(--glass-hover);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: var(--shadow-lg), 0 0 25px rgba(34, 211, 238, 0.4);
+        }
+
+        .record-btn:hover::before, .stop-btn:hover::before {
+            opacity: 1;
+        }
+
+        .record-btn.recording {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            animation: pulse-red 1.5s infinite;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        }
+
+        .record-icon, .stop-icon {
+            font-size: 24px;
+            color: var(--accent-primary);
+        }
+
+        .record-btn.recording .record-icon {
+            color: #ef4444;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .stop-icon {
+            color: #ef4444;
+        }
+
+        .record-text, .stop-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .audio-preview {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .audio-player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .audio-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .audio-action-btn {
+            background: rgba(0, 0, 0, 0.7);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .audio-action-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+
+        .voice-note-card {
+            position: relative;
+        }
+
+        .voice-note-card .note-audio {
+            width: 100%;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .voice-note-card .audio-duration {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Recording animation */
+        .recording-animation {
+            position: relative;
+        }
+
+        .recording-animation::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            border-radius: 50%;
+            animation: recording-pulse 2s infinite;
+        }
+
+        @keyframes recording-pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Watermark -->
+    <div class="watermark">Developed By Rashal Sekh</div>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>✨</span>
+                <span>Smart Digital Notes Platform</span>
+            </div>
+            
+            <h1 class="hero-title">
+                Transform Your Ideas Into
+                <br>Organized Digital Notes
+            </h1>
+            
+
+            
+            <div class="hero-cta">
+                <button class="cta-primary" onclick="startNoteJourney()">
+                    <span>Start Taking Notes</span>
+                    <span>→</span>
+                </button>
+                <a href="#features" class="cta-secondary">
+                    <span>Explore Features</span>
+                    <span>↓</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalNotesDisplay">0</div>
+                    <div class="stat-label">Notes Created</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="mediaNotesDisplay">0</div>
+                    <div class="stat-label">Media Files</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="tagsDisplay">0</div>
+                    <div class="stat-label">Tags Used</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h3 class="quick-title">Quick Actions</h3>
+            <div class="action-buttons">
+                <button class="action-btn primary" onclick="openNewNoteModal()">
+                    <span class="action-icon">✏️</span>
+                    <span>New Note</span>
+                </button>
+                <button class="action-btn secondary" onclick="window.location.href='notes.html'">
+                    <span class="action-icon">📚</span>
+                    <span>Recent</span>
+                </button>
+                <button class="action-btn secondary" onclick="window.location.href='notes.html'">
+                    <span class="action-icon">📄</span>
+                    <span>All Notes</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+        <div class="notes-section">
+            <div class="section-header">
+                <h2 class="section-title">Your Notes</h2>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <button class="skeleton-toggle" onclick="toggleLoading()">💀</button>
+                    <span class="note-count">0 notes</span>
+                </div>
+            </div>
+
+            <!-- Loading Demo -->
+            <div class="loading-demo">
+                <div class="skeleton-card">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                </div>
+            </div>
+
+            <div class="notes-grid">
+                <!-- Notes will be dynamically added here -->
+                <div class="empty-state" style="text-align: center; padding: 40px 20px; opacity: 0.6;">
+                    <span style="font-size: 48px; display: block; margin-bottom: 16px;">📝</span>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">No notes yet</h3>
+                    <p style="font-size: 14px; opacity: 0.8;">Click the + button to create your first note</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explore Section -->
+        <div class="explore-section" style="display: none;">
+            <div class="section-header">
+                <h2 class="section-title">Explore Notes</h2>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="exploreSearchInput" placeholder="Search notes by title...">
+                    <button class="search-clear" id="searchClear" style="display: none;" onclick="clearSearch()">&times;</button>
+                </div>
+            </div>
+            
+            <div class="search-results">
+                <div class="search-stats" id="searchStats" style="margin-bottom: 20px; font-size: 14px; opacity: 0.7; display: none;"></div>
+                
+                <div class="search-notes-grid" id="searchNotesGrid">
+                    <div class="search-empty-state" style="text-align: center; padding: 60px 20px; opacity: 0.6;">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">🔍</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">Search Your Notes</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Type in the search box to find notes by title</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section" style="display: none;">
+            <div class="section-header">
+                <h2 class="section-title">Profile</h2>
+            </div>
+            <div style="text-align: center; padding: 60px 20px; opacity: 0.6;">
+                <span style="font-size: 48px; display: block; margin-bottom: 16px;">👤</span>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Your Profile</h3>
+                <p style="font-size: 14px; opacity: 0.8;">Manage your account and preferences</p>
+            </div>
+        </div>
+
+        <!-- Recent Notes Section -->
+        <div class="recent-section" style="display: none;">
+            <div class="section-header">
+                <h2 class="section-title">Recent Notes</h2>
+                <div class="recent-controls">
+                    <select class="control-select" id="recentTimeFilter" onchange="filterRecentNotes()">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="recent-stats">
+                <div class="recent-stat-card">
+                    <div class="recent-stat-number" id="recentCount">0</div>
+                    <div class="recent-stat-label">Recent Notes</div>
+                </div>
+                <div class="recent-stat-card">
+                    <div class="recent-stat-number" id="todayCount">0</div>
+                    <div class="recent-stat-label">Created Today</div>
+                </div>
+                <div class="recent-stat-card">
+                    <div class="recent-stat-number" id="weekCount">0</div>
+                    <div class="recent-stat-label">This Week</div>
+                </div>
+            </div>
+            
+            <div class="recent-timeline">
+                <h3 class="timeline-title">Timeline</h3>
+                <div class="timeline-container" id="timelineContainer">
+                    <div class="recent-empty-state" style="text-align: center; padding: 40px 20px; opacity: 0.6;">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">📚</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">No recent notes</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Create your first note to see it here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="organize-section" style="display: none;">
+            <div class="section-header">
+                <h2 class="section-title">Organize Notes</h2>
+            </div>
+            
+            <!-- Filter Controls -->
+            <div class="organize-controls">
+                <div class="control-group">
+                    <label class="control-label">Sort by:</label>
+                    <select class="control-select" id="sortSelect" onchange="applySorting()">
+                        <option value="date-desc">Newest First</option>
+                        <option value="date-asc">Oldest First</option>
+                        <option value="title-asc">Title A-Z</option>
+                        <option value="title-desc">Title Z-A</option>
+                        <option value="type">Type (Text/Photo)</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Filter by type:</label>
+                    <select class="control-select" id="typeFilter" onchange="applyFilters()">
+                        <option value="all">All Notes</option>
+                        <option value="text">Text Notes</option>
+                        <option value="photo">Photo Notes</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Tags Section -->
+            <div class="tags-section">
+                <h3 class="tags-title">Filter by Tags</h3>
+                <div class="tags-filter" id="tagsFilter">
+                    <div class="tag-filter-item active" data-tag="all" onclick="filterByTag('all')">
+                        <span class="tag-name">All</span>
+                        <span class="tag-count" id="allCount">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics -->
+            <div class="stats-section">
+                <h3 class="stats-title">Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalNotes">0</div>
+                        <div class="stat-label">Total Notes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="textNotes">0</div>
+                        <div class="stat-label">Text Notes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="photoNotes">0</div>
+                        <div class="stat-label">Media Notes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="uniqueTags">0</div>
+                        <div class="stat-label">Unique Tags</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Organized Notes Display -->
+            <div class="organized-notes">
+                <div class="organized-header">
+                    <h3 class="organized-title">Your Notes</h3>
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="gridView" onclick="setView('grid')">⊞</button>
+                        <button class="view-btn" id="listView" onclick="setView('list')">☰</button>
+                    </div>
+                </div>
+                
+                <div class="organized-notes-grid" id="organizedNotesGrid">
+                    <div class="organize-empty-state" style="text-align: center; padding: 40px 20px; opacity: 0.6;">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">📁</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">No notes to organize</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Create some notes first to organize them</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="install-prompt" id="installPrompt">
+            <p>📱 Install Noted for the best experience</p>
+            <button class="btn install-btn" onclick="installApp()">Add to Home Screen</button>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-dot"></div>
+            <span>Ready to take notes</span>
+        </div>
+
+        <div class="card">
+            <div class="input-group">
+                <label for="noteTitle">Note Title</label>
+                <input type="text" id="noteTitle" class="input" placeholder="Enter your note title...">
+            </div>
+            
+            <div class="input-group">
+                <label for="noteContent">Content</label>
+                <textarea id="noteContent" class="input" placeholder="Start writing your thoughts..."></textarea>
+            </div>
+            
+            <button class="btn">📝 Save Note</button>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="feature-icon">📋</span>
+                <div class="feature-title">Templates</div>
+                <div class="feature-desc">Quick formats</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔍</span>
+                <div class="feature-title">Quick Search</div>
+                <div class="feature-desc">Find anything</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <div class="feature-title">Analytics</div>
+                <div class="feature-desc">Track progress</div>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🌙</span>
+                <div class="feature-title">Dark Mode</div>
+                <div class="feature-desc">Easy on eyes</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 16px; font-size: 18px;">Recent Notes</h3>
+            <div style="opacity: 0.6; text-align: center; padding: 20px;">
+                <span style="font-size: 48px; display: block; margin-bottom: 8px;">📝</span>
+                <p>Your notes will appear here</p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Made with ❤️</p>
+        </footer>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='notes.html'">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Notes</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='explore.html'">
+            <span class="nav-icon">🔍</span>
+            <span class="nav-label">Explore</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='profile.html'">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Profile</span>
+        </div>
+    </nav>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <button class="fab fab-mini" onclick="showVoiceOptions()" title="Voice Note">
+            <span class="fab-icon">🎤</span>
+        </button>
+        <button class="fab fab-mini" onclick="showPhotoOptions()" title="Photo Note">
+            <span class="fab-icon">📷</span>
+        </button>
+        <button class="fab" onclick="openNewNoteModal()" title="New Note">
+            <span class="fab-icon">+</span>
+        </button>
+    </div>
+
+    <!-- Photo Options Modal -->
+    <div class="modal" id="photoOptionsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add Photo Note</h2>
+                <button class="close-btn" onclick="closePhotoOptionsModal()">&times;</button>
+            </div>
+            
+            <div class="photo-options">
+                <div class="photo-option" onclick="capturePhoto()">
+                    <div class="option-icon">📷</div>
+                    <h3 class="option-title">Take Photo</h3>
+                    <p class="option-desc">Use camera to capture notes</p>
+                </div>
+                
+                <div class="photo-option" onclick="uploadPhoto()">
+                    <div class="option-icon">🖼️</div>
+                    <h3 class="option-title">Upload Image</h3>
+                    <p class="option-desc">Choose from gallery</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Note Modal -->
+    <div class="modal" id="photoNoteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create Photo Note</h2>
+                <button class="close-btn" onclick="closePhotoNoteModal()">&times;</button>
+            </div>
+            
+            <form id="photoNoteForm">
+                <div class="form-group">
+                    <div class="photo-preview" id="photoPreview">
+                        <div class="photo-placeholder">
+                            <span style="font-size: 48px; opacity: 0.3;">🖼️</span>
+                            <p style="opacity: 0.6; margin-top: 12px;">Photo will appear here</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="photoNoteTitle">Title</label>
+                    <input type="text" id="photoNoteTitle" class="form-input" placeholder="Enter note title..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="photoNoteDescription">Description (Optional)</label>
+                    <textarea id="photoNoteDescription" class="form-input form-textarea" placeholder="Add description or transcription..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="photoNoteTags">Tags</label>
+                    <div class="tag-input-container" id="photoTagContainer">
+                        <input type="text" class="tag-input" id="photoTagInput" placeholder="Add tags...">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closePhotoNoteModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Photo Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Voice Note Modal -->
+    <div class="modal" id="voiceNoteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Record Voice Note</h2>
+                <button class="close-btn" onclick="closeVoiceNoteModal()">&times;</button>
+            </div>
+            
+            <div class="voice-recorder">
+                <div class="recording-status" id="recordingStatus">
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-icon" id="statusIcon">🎤</span>
+                        <span class="status-text" id="statusText">Ready to record</span>
+                    </div>
+                    <div class="recording-timer" id="recordingTimer" style="display: none;">00:00</div>
+                </div>
+                
+                <div class="recording-controls">
+                    <button class="record-btn" id="recordBtn" onclick="toggleRecording()">
+                        <span class="record-icon">●</span>
+                        <span class="record-text">Start Recording</span>
+                    </button>
+                    
+                    <button class="stop-btn" id="stopBtn" onclick="stopRecording()" style="display: none;">
+                        <span class="stop-icon">■</span>
+                        <span class="stop-text">Stop</span>
+                    </button>
+                </div>
+                
+                <div class="audio-preview" id="audioPreview" style="display: none;">
+                    <div class="audio-player">
+                        <audio controls id="audioPlayer" style="width: 100%; margin-bottom: 16px;"></audio>
+                        <div class="audio-actions">
+                            <button class="audio-action-btn" onclick="rerecordAudio()" title="Re-record">🎤</button>
+                            <button class="audio-action-btn" onclick="removeAudio()" title="Remove">&times;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="voiceNoteForm" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label" for="voiceNoteTitle">Title</label>
+                    <input type="text" id="voiceNoteTitle" class="form-input" placeholder="Enter note title..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="voiceNoteDescription">Description (Optional)</label>
+                    <textarea id="voiceNoteDescription" class="form-input form-textarea" placeholder="Add description or transcription..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="voiceNoteTags">Tags</label>
+                    <div class="tag-input-container" id="voiceTagContainer">
+                        <input type="text" class="tag-input" id="voiceTagInput" placeholder="Add tags...">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeVoiceNoteModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Voice Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" capture="environment" style="display: none;">
+    <input type="file" id="uploadInput" accept="image/*" style="display: none;">
+    <div class="modal" id="newNoteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Note</h2>
+                <button class="close-btn" onclick="closeNewNoteModal()">&times;</button>
+            </div>
+            
+            <form id="newNoteForm">
+                <div class="form-group">
+                    <label class="form-label" for="noteTitle">Title</label>
+                    <input type="text" id="noteTitle" class="form-input" placeholder="Enter note title..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="noteContent">Content</label>
+                    <textarea id="noteContent" class="form-input form-textarea" placeholder="Start writing your thoughts..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="noteTags">Tags</label>
+                    <div class="tag-input-container" id="tagContainer">
+                        <input type="text" class="tag-input" id="tagInput" placeholder="Add tags...">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeNewNoteModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize app with modern design
+        function startNoteJourney() {
+            showSection('notes');
+            updateStats();
+        }
+
+        function updateStats() {
+            const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+            const mediaNotes = notes.filter(note => note.type === 'photo' || note.type === 'voice').length;
+            const allTags = new Set();
+            notes.forEach(note => {
+                note.tags.forEach(tag => allTags.add(tag));
+            });
+            
+            document.getElementById('totalNotesDisplay').textContent = notes.length;
+            document.getElementById('mediaNotesDisplay').textContent = mediaNotes;
+            document.getElementById('tagsDisplay').textContent = allTags.size;
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').classList.add('show');
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    deferredPrompt = null;
+                    document.getElementById('installPrompt').style.display = 'none';
+                });
+            }
+        }
+
+        // Splash Screen
+        window.addEventListener('load', () => {
+            const splash = document.getElementById('splashScreen');
+            splash.classList.add('show');
+            
+            setTimeout(() => {
+                splash.classList.remove('show');
+            }, 2000);
+        });
+
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        
+        if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeToggle.checked = true;
+        }
+        
+        themeToggle.addEventListener('change', () => {
+            if (themeToggle.checked) {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Loading Demo Toggle
+        function toggleLoading() {
+            document.body.classList.toggle('show-loading');
+        }
+
+        // Handle safe area for devices with notches
+        if (CSS.supports('padding: max(0px)')) {
+            document.documentElement.style.setProperty('--safe-area-inset-top', 'env(safe-area-inset-top)');
+            document.documentElement.style.setProperty('--safe-area-inset-bottom', 'env(safe-area-inset-bottom)');
+        }
+
+        // New Note Modal Functions
+        let currentTags = [];
+
+        function openNewNoteModal() {
+            document.getElementById('newNoteModal').classList.add('show');
+            document.getElementById('noteTitle').focus();
+        }
+
+        function closeNewNoteModal() {
+            document.getElementById('newNoteModal').classList.remove('show');
+            document.getElementById('newNoteForm').reset();
+            currentTags = [];
+            updateTagDisplay();
+        }
+
+        // Tag Management
+        function addTag(tagText) {
+            const trimmedTag = tagText.trim();
+            if (trimmedTag && !currentTags.includes(trimmedTag)) {
+                currentTags.push(trimmedTag);
+                updateTagDisplay();
+            }
+        }
+
+        function removeTag(tagToRemove) {
+            currentTags = currentTags.filter(tag => tag !== tagToRemove);
+            updateTagDisplay();
+        }
+
+        function updateTagDisplay() {
+            const container = document.getElementById('tagContainer');
+            const input = document.getElementById('tagInput');
+            
+            // Clear existing tags
+            const existingTags = container.querySelectorAll('.tag-item');
+            existingTags.forEach(tag => tag.remove());
+            
+            // Add current tags
+            currentTags.forEach(tag => {
+                const tagElement = document.createElement('div');
+                tagElement.className = 'tag-item';
+                tagElement.innerHTML = `
+                    <span>${tag}</span>
+                    <button type="button" class="tag-remove" onclick="removeTag('${tag}')">&times;</button>
+                `;
+                container.insertBefore(tagElement, input);
+            });
+        }
+
+        // Tag input handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const tagInput = document.getElementById('tagInput');
+            
+            tagInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    addTag(this.value);
+                    this.value = '';
+                }
+            });
+            
+            tagInput.addEventListener('blur', function() {
+                if (this.value.trim()) {
+                    addTag(this.value);
+                    this.value = '';
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('newNoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+            
+            if (title && content) {
+                const newNote = {
+                    id: Date.now(),
+                    title: title,
+                    content: content,
+                    tags: [...currentTags],
+                    date: new Date().toISOString(),
+                    preview: content.substring(0, 150) + (content.length > 150 ? '...' : '')
+                };
+                
+                // Save to localStorage
+                const existingNotes = JSON.parse(localStorage.getItem('notes') || '[]');
+                existingNotes.unshift(newNote);
+                localStorage.setItem('notes', JSON.stringify(existingNotes));
+                
+                // Add to UI
+                addNoteToUI(newNote);
+                
+                // Update note count
+                updateNoteCount();
+                
+                // Close modal
+                closeNewNoteModal();
+                
+                // Show success feedback
+                showNotification('Note saved successfully!');
+            }
+        });
+
+        // Add note to UI
+        function addNoteToUI(note) {
+            const notesGrid = document.querySelector('.notes-grid');
+            const emptyState = notesGrid.querySelector('.empty-state');
+            
+            // Remove empty state if it exists
+            if (emptyState) {
+                emptyState.remove();
+            }
+            
+            const noteCard = document.createElement('div');
+            let cardClass = 'note-card';
+            if (note.type === 'photo') cardClass += ' photo-note-card';
+            if (note.type === 'voice') cardClass += ' voice-note-card';
+            noteCard.className = cardClass;
+            noteCard.dataset.noteId = note.id;
+            
+            const tagsHTML = note.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+            const timeAgo = getTimeAgo(new Date(note.date));
+            
+            let noteHTML = '';
+            if (note.type === 'photo' && note.image) {
+                noteHTML = `
+                    <img src="${note.image}" alt="${note.title}" class="note-image">
+                    <div class="note-header">
+                        <h3 class="note-title">${note.title}</h3>
+                        <span class="note-date">${timeAgo}</span>
+                    </div>
+                    <p class="note-preview">${note.preview}</p>
+                    <div class="note-tags">${tagsHTML}</div>
+                `;
+            } else if (note.type === 'voice' && note.audio) {
+                noteHTML = `
+                    <audio controls class="note-audio" preload="none">
+                        <source src="${note.audio}" type="audio/wav">
+                        Your browser does not support audio playback.
+                    </audio>
+                    <div class="note-header">
+                        <h3 class="note-title">${note.title}</h3>
+                        <span class="note-date">${timeAgo}</span>
+                    </div>
+                    <p class="note-preview">${note.preview}</p>
+                    <div class="note-tags">${tagsHTML}</div>
+                `;
+            } else {
+                noteHTML = `
+                    <div class="note-header">
+                        <h3 class="note-title">${note.title}</h3>
+                        <span class="note-date">${timeAgo}</span>
+                    </div>
+                    <p class="note-preview">${note.preview}</p>
+                    <div class="note-tags">${tagsHTML}</div>
+                `;
+            }
+            
+            noteCard.innerHTML = noteHTML;
+            notesGrid.insertBefore(noteCard, notesGrid.firstChild);
+        }
+
+        // Update note count
+        function updateNoteCount() {
+            const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+            const countElement = document.querySelector('.note-count');
+            if (countElement) {
+                countElement.textContent = `${notes.length} notes`;
+            }
+            updateStats(); // Update hero stats as well
+        }
+
+        // Get time ago string
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffInMinutes = Math.floor((now - date) / (1000 * 60));
+            
+            if (diffInMinutes < 1) return 'Just now';
+            if (diffInMinutes < 60) return `${diffInMinutes} minutes ago`;
+            if (diffInMinutes < 1440) return `${Math.floor(diffInMinutes / 60)} hours ago`;
+            if (diffInMinutes < 10080) return `${Math.floor(diffInMinutes / 1440)} days ago`;
+            return date.toLocaleDateString();
+        }
+
+        // Show notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 90px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--gradient-primary);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 600;
+                z-index: 3000;
+                box-shadow: var(--shadow-glow);
+                opacity: 0;
+                transition: var(--transition);
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateX(-50%) translateY(0)';
+            }, 10);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(-50%) translateY(-20px)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize app on load
+        window.addEventListener('load', function() {
+            // Show home section by default
+            showSection('home');
+            
+            // Load existing notes
+            const existingNotes = JSON.parse(localStorage.getItem('notes') || '[]');
+            updateNoteCount();
+            
+            // Load existing notes into main notes grid if any exist
+            if (existingNotes.length > 0) {
+                const notesGrid = document.querySelector('.notes-grid');
+                const emptyState = notesGrid.querySelector('.empty-state');
+                if (emptyState) {
+                    emptyState.remove();
+                }
+                
+                existingNotes.forEach(note => {
+                    addNoteToUI(note);
+                });
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('newNoteModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeNewNoteModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('newNoteModal').classList.contains('show')) {
+                closeNewNoteModal();
+            }
+        });
+
+        // Navigation Functions
+        function showSection(sectionName) {
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked nav item
+            const clickedNavItem = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (clickedNavItem) {
+                clickedNavItem.classList.add('active');
+            }
+            
+            // Hide all sections
+            const sections = ['.hero-section', '.container', '.notes-section', '.explore-section', '.profile-section', '.organize-section', '.recent-section'];
+            sections.forEach(selector => {
+                const element = document.querySelector(selector);
+                if (element) {
+                    element.style.display = 'none';
+                }
+            });
+            
+            // Show selected section
+            switch(sectionName) {
+                case 'home':
+                    document.querySelector('.hero-section').style.display = 'flex';
+                    document.querySelector('.container').style.display = 'block';
+                    break;
+                case 'notes':
+                    document.querySelector('.notes-section').style.display = 'block';
+                    break;
+                case 'explore':
+                    document.querySelector('.explore-section').style.display = 'block';
+                    // Initialize search when entering explore section
+                    initializeExploreSearch();
+                    break;
+                case 'profile':
+                    document.querySelector('.profile-section').style.display = 'block';
+                    break;
+                case 'organize':
+                    document.querySelector('.organize-section').style.display = 'block';
+                    initializeOrganizeSection();
+                    break;
+                case 'recent':
+                    document.querySelector('.recent-section').style.display = 'block';
+                    initializeRecentSection();
+                    break;
+            }
+        }
+
+        // Search functionality
+        let allNotes = [];
+        let searchTimeout;
+
+        function initializeExploreSearch() {
+            // Load all notes for searching
+            allNotes = JSON.parse(localStorage.getItem('notes') || '[]');
+            
+            // Set up search input listener
+            const searchInput = document.getElementById('exploreSearchInput');
+            const searchClear = document.getElementById('searchClear');
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.trim();
+                
+                // Show/hide clear button
+                if (query) {
+                    searchClear.style.display = 'block';
+                } else {
+                    searchClear.style.display = 'none';
+                }
+                
+                // Debounce search
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    performSearch(query);
+                }, 300);
+            });
+        }
+
+        function performSearch(query) {
+            const searchGrid = document.getElementById('searchNotesGrid');
+            const searchStats = document.getElementById('searchStats');
+            
+            if (!query) {
+                // Show empty state
+                searchGrid.innerHTML = `
+                    <div class="search-empty-state" style="text-align: center; padding: 60px 20px; opacity: 0.6;">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">🔍</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">Search Your Notes</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Type in the search box to find notes by title</p>
+                    </div>
+                `;
+                searchStats.style.display = 'none';
+                return;
+            }
+            
+            // Search notes by title (case insensitive)
+            const results = allNotes.filter(note => 
+                note.title.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            // Update search stats
+            searchStats.textContent = `Found ${results.length} note${results.length !== 1 ? 's' : ''} matching "${query}"`;
+            searchStats.style.display = 'block';
+            
+            if (results.length === 0) {
+                // Show no results
+                searchGrid.innerHTML = `
+                    <div class="no-results">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">🔍</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">No notes found</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Try searching with different keywords</p>
+                    </div>
+                `;
+            } else {
+                // Display search results
+                searchGrid.innerHTML = results.map(note => {
+                    const highlightedTitle = highlightSearchTerm(note.title, query);
+                    const tagsHTML = note.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+                    const timeAgo = getTimeAgo(new Date(note.date));
+                    
+                    return `
+                        <div class="note-card" data-note-id="${note.id}">
+                            <div class="note-header">
+                                <h3 class="note-title">${highlightedTitle}</h3>
+                                <span class="note-date">${timeAgo}</span>
+                            </div>
+                            <p class="note-preview">${note.preview}</p>
+                            <div class="note-tags">${tagsHTML}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function highlightSearchTerm(text, searchTerm) {
+            if (!searchTerm) return text;
+            
+            const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return text.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('exploreSearchInput');
+            const searchClear = document.getElementById('searchClear');
+            
+            searchInput.value = '';
+            searchClear.style.display = 'none';
+            performSearch('');
+            searchInput.focus();
+        }
+
+        // Photo Note Functions
+        let currentPhotoTags = [];
+        let currentPhotoData = null;
+
+        function showPhotoOptions() {
+            document.getElementById('photoOptionsModal').classList.add('show');
+        }
+
+        function closePhotoOptionsModal() {
+            document.getElementById('photoOptionsModal').classList.remove('show');
+        }
+
+        function capturePhoto() {
+            closePhotoOptionsModal();
+            document.getElementById('photoInput').click();
+        }
+
+        function uploadPhoto() {
+            closePhotoOptionsModal();
+            document.getElementById('uploadInput').click();
+        }
+
+        function openPhotoNoteModal(imageData) {
+            currentPhotoData = imageData;
+            document.getElementById('photoNoteModal').classList.add('show');
+            
+            // Display the photo
+            const preview = document.getElementById('photoPreview');
+            preview.innerHTML = `
+                <img src="${imageData}" alt="Photo note">
+                <div class="photo-actions">
+                    <button class="photo-action-btn" onclick="retakePhoto()" title="Retake">📷</button>
+                    <button class="photo-action-btn" onclick="removePhoto()" title="Remove">&times;</button>
+                </div>
+            `;
+            
+            // Focus on title input
+            setTimeout(() => {
+                document.getElementById('photoNoteTitle').focus();
+            }, 100);
+        }
+
+        function closePhotoNoteModal() {
+            document.getElementById('photoNoteModal').classList.remove('show');
+            document.getElementById('photoNoteForm').reset();
+            currentPhotoTags = [];
+            currentPhotoData = null;
+            updatePhotoTagDisplay();
+            
+            // Reset photo preview
+            const preview = document.getElementById('photoPreview');
+            preview.innerHTML = `
+                <div class="photo-placeholder">
+                    <span style="font-size: 48px; opacity: 0.3;">🖼️</span>
+                    <p style="opacity: 0.6; margin-top: 12px;">Photo will appear here</p>
+                </div>
+            `;
+        }
+
+        function retakePhoto() {
+            closePhotoNoteModal();
+            showPhotoOptions();
+        }
+
+        function removePhoto() {
+            currentPhotoData = null;
+            const preview = document.getElementById('photoPreview');
+            preview.innerHTML = `
+                <div class="photo-placeholder">
+                    <span style="font-size: 48px; opacity: 0.3;">🖼️</span>
+                    <p style="opacity: 0.6; margin-top: 12px;">Photo will appear here</p>
+                </div>
+            `;
+        }
+
+        // Photo tag management
+        function addPhotoTag(tagText) {
+            const trimmedTag = tagText.trim();
+            if (trimmedTag && !currentPhotoTags.includes(trimmedTag)) {
+                currentPhotoTags.push(trimmedTag);
+                updatePhotoTagDisplay();
+            }
+        }
+
+        function removePhotoTag(tagToRemove) {
+            currentPhotoTags = currentPhotoTags.filter(tag => tag !== tagToRemove);
+            updatePhotoTagDisplay();
+        }
+
+        function updatePhotoTagDisplay() {
+            const container = document.getElementById('photoTagContainer');
+            const input = document.getElementById('photoTagInput');
+            
+            // Clear existing tags
+            const existingTags = container.querySelectorAll('.tag-item');
+            existingTags.forEach(tag => tag.remove());
+            
+            // Add current tags
+            currentPhotoTags.forEach(tag => {
+                const tagElement = document.createElement('div');
+                tagElement.className = 'tag-item';
+                tagElement.innerHTML = `
+                    <span>${tag}</span>
+                    <button type="button" class="tag-remove" onclick="removePhotoTag('${tag}')">&times;</button>
+                `;
+                container.insertBefore(tagElement, input);
+            });
+        }
+
+        // File input handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            // Photo capture input
+            document.getElementById('photoInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        openPhotoNoteModal(e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+                // Reset input
+                this.value = '';
+            });
+
+            // Upload input
+            document.getElementById('uploadInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        openPhotoNoteModal(e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+                // Reset input
+                this.value = '';
+            });
+
+            // Photo tag input handling
+            const photoTagInput = document.getElementById('photoTagInput');
+            
+            photoTagInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    addPhotoTag(this.value);
+                    this.value = '';
+                }
+            });
+            
+            photoTagInput.addEventListener('blur', function() {
+                if (this.value.trim()) {
+                    addPhotoTag(this.value);
+                    this.value = '';
+                }
+            });
+        });
+
+        // Photo note form submission
+        document.getElementById('photoNoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('photoNoteTitle').value.trim();
+            const description = document.getElementById('photoNoteDescription').value.trim();
+            
+            if (title && currentPhotoData) {
+                const newPhotoNote = {
+                    id: Date.now(),
+                    title: title,
+                    content: description || 'Photo note',
+                    tags: [...currentPhotoTags, 'photo'],
+                    date: new Date().toISOString(),
+                    preview: description ? description.substring(0, 150) + (description.length > 150 ? '...' : '') : 'Photo note - ' + title,
+                    image: currentPhotoData,
+                    type: 'photo'
+                };
+                
+                // Save to localStorage
+                const existingNotes = JSON.parse(localStorage.getItem('notes') || '[]');
+                existingNotes.unshift(newPhotoNote);
+                localStorage.setItem('notes', JSON.stringify(existingNotes));
+                
+                // Add to UI
+                addPhotoNoteToUI(newPhotoNote);
+                
+                // Update note count
+                updateNoteCount();
+                
+                // Close modal
+                closePhotoNoteModal();
+                
+                // Show success feedback
+                showNotification('Photo note saved successfully!');
+            }
+        });
+
+        // Add photo note to UI
+        function addPhotoNoteToUI(note) {
+            const notesGrid = document.querySelector('.notes-grid');
+            const emptyState = notesGrid.querySelector('.empty-state');
+            
+            // Remove empty state if it exists
+            if (emptyState) {
+                emptyState.remove();
+            }
+            
+            const noteCard = document.createElement('div');
+            noteCard.className = 'note-card photo-note-card';
+            noteCard.dataset.noteId = note.id;
+            
+            const tagsHTML = note.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+            const timeAgo = getTimeAgo(new Date(note.date));
+            
+            noteCard.innerHTML = `
+                <img src="${note.image}" alt="${note.title}" class="note-image">
+                <div class="note-header">
+                    <h3 class="note-title">${note.title}</h3>
+                    <span class="note-date">${timeAgo}</span>
+                </div>
+                <p class="note-preview">${note.preview}</p>
+                <div class="note-tags">${tagsHTML}</div>
+            `;
+            
+            notesGrid.insertBefore(noteCard, notesGrid.firstChild);
+        }
+
+        // Organize Section Functions
+        let organizedNotes = [];
+        let currentFilter = { tag: 'all', type: 'all', sort: 'date-desc' };
+        let currentView = 'grid';
+
+        function showOrganizeSection() {
+            showSection('organize');
+        }
+
+        function initializeOrganizeSection() {
+            organizedNotes = JSON.parse(localStorage.getItem('notes') || '[]');
+            updateOrganizeStats();
+            updateTagsFilter();
+            displayOrganizedNotes();
+        }
+
+        function updateOrganizeStats() {
+            const totalNotes = organizedNotes.length;
+            const textNotes = organizedNotes.filter(note => note.type !== 'photo' && note.type !== 'voice').length;
+            const photoNotes = organizedNotes.filter(note => note.type === 'photo').length;
+            const voiceNotes = organizedNotes.filter(note => note.type === 'voice').length;
+            
+            // Get unique tags
+            const allTags = new Set();
+            organizedNotes.forEach(note => {
+                note.tags.forEach(tag => allTags.add(tag));
+            });
+            const uniqueTags = allTags.size;
+            
+            document.getElementById('totalNotes').textContent = totalNotes;
+            document.getElementById('textNotes').textContent = textNotes;
+            document.getElementById('photoNotes').textContent = photoNotes + voiceNotes; // Combined media notes
+            document.getElementById('uniqueTags').textContent = uniqueTags;
+        }
+
+        function updateTagsFilter() {
+            const tagsFilter = document.getElementById('tagsFilter');
+            const allTags = new Map();
+            
+            // Count notes per tag
+            organizedNotes.forEach(note => {
+                note.tags.forEach(tag => {
+                    allTags.set(tag, (allTags.get(tag) || 0) + 1);
+                });
+            });
+            
+            // Clear existing tags except 'All'
+            const allButton = tagsFilter.querySelector('[data-tag="all"]');
+            tagsFilter.innerHTML = '';
+            tagsFilter.appendChild(allButton);
+            
+            // Update 'All' count
+            document.getElementById('allCount').textContent = organizedNotes.length;
+            
+            // Add tag filters
+            Array.from(allTags.entries())
+                .sort(([a], [b]) => a.localeCompare(b))
+                .forEach(([tag, count]) => {
+                    const tagElement = document.createElement('div');
+                    tagElement.className = 'tag-filter-item';
+                    tagElement.dataset.tag = tag;
+                    tagElement.onclick = () => filterByTag(tag);
+                    tagElement.innerHTML = `
+                        <span class="tag-name">${tag}</span>
+                        <span class="tag-count">${count}</span>
+                    `;
+                    tagsFilter.appendChild(tagElement);
+                });
+        }
+
+        function filterByTag(tag) {
+            currentFilter.tag = tag;
+            
+            // Update active tag
+            document.querySelectorAll('.tag-filter-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-tag="${tag}"]`).classList.add('active');
+            
+            displayOrganizedNotes();
+        }
+
+        function applyFilters() {
+            const typeFilter = document.getElementById('typeFilter').value;
+            currentFilter.type = typeFilter;
+            displayOrganizedNotes();
+        }
+
+        function applySorting() {
+            const sortSelect = document.getElementById('sortSelect').value;
+            currentFilter.sort = sortSelect;
+            displayOrganizedNotes();
+        }
+
+        function displayOrganizedNotes() {
+            let filteredNotes = [...organizedNotes];
+            
+            // Apply tag filter
+            if (currentFilter.tag !== 'all') {
+                filteredNotes = filteredNotes.filter(note => 
+                    note.tags.includes(currentFilter.tag)
+                );
+            }
+            
+            // Apply type filter
+            if (currentFilter.type !== 'all') {
+                if (currentFilter.type === 'photo') {
+                    filteredNotes = filteredNotes.filter(note => note.type === 'photo');
+                } else {
+                    filteredNotes = filteredNotes.filter(note => note.type !== 'photo');
+                }
+            }
+            
+            // Apply sorting
+            filteredNotes.sort((a, b) => {
+                switch (currentFilter.sort) {
+                    case 'date-desc':
+                        return new Date(b.date) - new Date(a.date);
+                    case 'date-asc':
+                        return new Date(a.date) - new Date(b.date);
+                    case 'title-asc':
+                        return a.title.localeCompare(b.title);
+                    case 'title-desc':
+                        return b.title.localeCompare(a.title);
+                    case 'type':
+                        return (a.type || 'text').localeCompare(b.type || 'text');
+                    default:
+                        return 0;
+                }
+            });
+            
+            const organizedGrid = document.getElementById('organizedNotesGrid');
+            
+            if (filteredNotes.length === 0) {
+                organizedGrid.innerHTML = `
+                    <div class="organize-empty-state" style="text-align: center; padding: 40px 20px; opacity: 0.6;">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">🔍</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">No notes match your filters</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Try adjusting your filters or create new notes</p>
+                    </div>
+                `;
+            } else {
+                organizedGrid.innerHTML = filteredNotes.map(note => {
+                    const tagsHTML = note.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+                    const timeAgo = getTimeAgo(new Date(note.date));
+                    
+                    if (note.type === 'photo' && note.image) {
+                        return `
+                            <div class="note-card photo-note-card" data-note-id="${note.id}">
+                                <img src="${note.image}" alt="${note.title}" class="note-image">
+                                <div class="note-content">
+                                    <div class="note-header">
+                                        <h3 class="note-title">${note.title}</h3>
+                                        <span class="note-date">${timeAgo}</span>
+                                    </div>
+                                    <p class="note-preview">${note.preview}</p>
+                                    <div class="note-tags">${tagsHTML}</div>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        return `
+                            <div class="note-card" data-note-id="${note.id}">
+                                <div class="note-content">
+                                    <div class="note-header">
+                                        <h3 class="note-title">${note.title}</h3>
+                                        <span class="note-date">${timeAgo}</span>
+                                    </div>
+                                    <p class="note-preview">${note.preview}</p>
+                                    <div class="note-tags">${tagsHTML}</div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }).join('');
+            }
+        }
+
+        function setView(viewType) {
+            currentView = viewType;
+            
+            // Update view buttons
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(viewType + 'View').classList.add('active');
+            
+            // Update grid class
+            const organizedGrid = document.getElementById('organizedNotesGrid');
+            if (viewType === 'list') {
+                organizedGrid.classList.add('list-view');
+            } else {
+                organizedGrid.classList.remove('list-view');
+            }
+        }
+
+        // Recent Notes Functions
+        let recentNotes = [];
+        let currentTimeFilter = 'all';
+
+        function showRecentNotes() {
+            showSection('recent');
+        }
+
+        function showOrganizeSection() {
+            showSection('organize');
+        }
+
+        function initializeRecentSection() {
+            recentNotes = JSON.parse(localStorage.getItem('notes') || '[]');
+            updateRecentStats();
+            displayRecentNotes();
+        }
+
+        function updateRecentStats() {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+            
+            const todayNotes = recentNotes.filter(note => {
+                const noteDate = new Date(note.date);
+                return noteDate >= today;
+            }).length;
+            
+            const weekNotes = recentNotes.filter(note => {
+                const noteDate = new Date(note.date);
+                return noteDate >= weekAgo;
+            }).length;
+            
+            document.getElementById('recentCount').textContent = recentNotes.length;
+            document.getElementById('todayCount').textContent = todayNotes;
+            document.getElementById('weekCount').textContent = weekNotes;
+        }
+
+        function filterRecentNotes() {
+            const timeFilter = document.getElementById('recentTimeFilter').value;
+            currentTimeFilter = timeFilter;
+            displayRecentNotes();
+        }
+
+        function displayRecentNotes() {
+            let filteredNotes = [...recentNotes];
+            const now = new Date();
+            
+            // Apply time filter
+            switch (currentTimeFilter) {
+                case 'today':
+                    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                    filteredNotes = filteredNotes.filter(note => {
+                        const noteDate = new Date(note.date);
+                        return noteDate >= today;
+                    });
+                    break;
+                case 'week':
+                    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                    filteredNotes = filteredNotes.filter(note => {
+                        const noteDate = new Date(note.date);
+                        return noteDate >= weekAgo;
+                    });
+                    break;
+                case 'month':
+                    const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                    filteredNotes = filteredNotes.filter(note => {
+                        const noteDate = new Date(note.date);
+                        return noteDate >= monthAgo;
+                    });
+                    break;
+            }
+            
+            // Sort by date (newest first)
+            filteredNotes.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            const timelineContainer = document.getElementById('timelineContainer');
+            
+            if (filteredNotes.length === 0) {
+                timelineContainer.innerHTML = `
+                    <div class="recent-empty-state" style="text-align: center; padding: 40px 20px; opacity: 0.6;">
+                        <span style="font-size: 48px; display: block; margin-bottom: 16px;">📚</span>
+                        <h3 style="font-size: 18px; margin-bottom: 8px;">No recent notes</h3>
+                        <p style="font-size: 14px; opacity: 0.8;">Create your first note to see it here</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Group notes by date
+            const groupedNotes = groupNotesByDate(filteredNotes);
+            
+            timelineContainer.innerHTML = Object.entries(groupedNotes)
+                .map(([dateKey, notes]) => {
+                    const notesHTML = notes.map(note => {
+                        const tagsHTML = note.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+                        const timeOnly = new Date(note.date).toLocaleTimeString('en-US', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        
+                        if (note.type === 'photo' && note.image) {
+                            return `
+                                <div class="timeline-note photo-note" data-note-id="${note.id}">
+                                    <img src="${note.image}" alt="${note.title}" class="timeline-note-image">
+                                    <div class="timeline-note-content">
+                                        <div class="timeline-note-header">
+                                            <h4 class="timeline-note-title">${note.title}</h4>
+                                            <span class="timeline-note-time">${timeOnly}</span>
+                                        </div>
+                                        <p class="timeline-note-preview">${note.preview}</p>
+                                        <div class="timeline-note-tags">${tagsHTML}</div>
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            return `
+                                <div class="timeline-note" data-note-id="${note.id}">
+                                    <div class="timeline-note-header">
+                                        <h4 class="timeline-note-title">${note.title}</h4>
+                                        <span class="timeline-note-time">${timeOnly}</span>
+                                    </div>
+                                    <p class="timeline-note-preview">${note.preview}</p>
+                                    <div class="timeline-note-tags">${tagsHTML}</div>
+                                </div>
+                            `;
+                        }
+                    }).join('');
+                    
+                    return `
+                        <div class="timeline-group">
+                            <div class="timeline-date">${formatDateForTimeline(dateKey)}</div>
+                            <div class="timeline-notes">${notesHTML}</div>
+                        </div>
+                    `;
+                }).join('');
+        }
+
+        function groupNotesByDate(notes) {
+            const groups = {};
+            
+            notes.forEach(note => {
+                const date = new Date(note.date);
+                const dateKey = date.toDateString();
+                
+                if (!groups[dateKey]) {
+                    groups[dateKey] = [];
+                }
+                groups[dateKey].push(note);
+            });
+            
+            return groups;
+        }
+
+        function formatDateForTimeline(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
+            
+            if (date.toDateString() === today.toDateString()) {
+                return 'Today';
+            } else if (date.toDateString() === yesterday.toDateString()) {
+                return 'Yesterday';
+            } else {
+                return date.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            }
+        }
+
+        // Voice Note Functions
+        let currentVoiceTags = [];
+        let currentAudioData = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordingStartTime = null;
+        let recordingTimer = null;
+        let isRecording = false;
+
+        function showVoiceOptions() {
+            document.getElementById('voiceNoteModal').classList.add('show');
+            resetVoiceRecorder();
+        }
+
+        function closeVoiceNoteModal() {
+            // Stop recording if active
+            if (isRecording) {
+                stopRecording();
+            }
+            
+            document.getElementById('voiceNoteModal').classList.remove('show');
+            document.getElementById('voiceNoteForm').reset();
+            currentVoiceTags = [];
+            currentAudioData = null;
+            updateVoiceTagDisplay();
+            resetVoiceRecorder();
+        }
+
+        function resetVoiceRecorder() {
+            // Reset UI state
+            document.getElementById('recordBtn').style.display = 'flex';
+            document.getElementById('stopBtn').style.display = 'none';
+            document.getElementById('audioPreview').style.display = 'none';
+            document.getElementById('voiceNoteForm').style.display = 'none';
+            document.getElementById('recordingTimer').style.display = 'none';
+            
+            // Reset status
+            document.getElementById('statusIcon').textContent = '🎤';
+            document.getElementById('statusText').textContent = 'Ready to record';
+            
+            // Reset recording state
+            isRecording = false;
+            audioChunks = [];
+            currentAudioData = null;
+            
+            // Clear timer
+            if (recordingTimer) {
+                clearInterval(recordingTimer);
+                recordingTimer = null;
+            }
+        }
+
+        async function toggleRecording() {
+            if (!isRecording) {
+                await startRecording();
+            }
+        }
+
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    
+                    // Convert to base64 for storage
+                    const reader = new FileReader();
+                    reader.onload = function() {
+                        currentAudioData = reader.result;
+                        showAudioPreview(audioUrl);
+                    };
+                    reader.readAsDataURL(audioBlob);
+                    
+                    // Stop all tracks
+                    stream.getTracks().forEach(track => track.stop());
+                };
+                
+                mediaRecorder.start();
+                isRecording = true;
+                recordingStartTime = Date.now();
+                
+                // Update UI
+                updateRecordingUI();
+                startRecordingTimer();
+                
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                showNotification('Microphone access denied. Please allow microphone access to record.');
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                
+                // Clear timer
+                if (recordingTimer) {
+                    clearInterval(recordingTimer);
+                    recordingTimer = null;
+                }
+                
+                // Update UI
+                document.getElementById('recordBtn').classList.remove('recording');
+                document.getElementById('recordBtn').style.display = 'none';
+                document.getElementById('stopBtn').style.display = 'none';
+                document.getElementById('recordingTimer').style.display = 'none';
+                document.getElementById('statusText').textContent = 'Processing recording...';
+            }
+        }
+
+        function updateRecordingUI() {
+            const recordBtn = document.getElementById('recordBtn');
+            const stopBtn = document.getElementById('stopBtn');
+            const statusText = document.getElementById('statusText');
+            const statusIcon = document.getElementById('statusIcon');
+            
+            recordBtn.classList.add('recording');
+            recordBtn.style.display = 'none';
+            stopBtn.style.display = 'flex';
+            statusText.textContent = 'Recording...';
+            statusIcon.textContent = '🔴';
+        }
+
+        function startRecordingTimer() {
+            const timerElement = document.getElementById('recordingTimer');
+            timerElement.style.display = 'block';
+            
+            recordingTimer = setInterval(() => {
+                const elapsed = Date.now() - recordingStartTime;
+                const minutes = Math.floor(elapsed / 60000);
+                const seconds = Math.floor((elapsed % 60000) / 1000);
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function showAudioPreview(audioUrl) {
+            const audioPlayer = document.getElementById('audioPlayer');
+            const audioPreview = document.getElementById('audioPreview');
+            const voiceForm = document.getElementById('voiceNoteForm');
+            
+            audioPlayer.src = audioUrl;
+            audioPreview.style.display = 'block';
+            voiceForm.style.display = 'block';
+            
+            document.getElementById('statusIcon').textContent = '✓';
+            document.getElementById('statusText').textContent = 'Recording complete';
+            
+            // Focus on title input
+            setTimeout(() => {
+                document.getElementById('voiceNoteTitle').focus();
+            }, 100);
+        }
+
+        function rerecordAudio() {
+            resetVoiceRecorder();
+        }
+
+        function removeAudio() {
+            currentAudioData = null;
+            resetVoiceRecorder();
+        }
+
+        // Voice tag management
+        function addVoiceTag(tagText) {
+            const trimmedTag = tagText.trim();
+            if (trimmedTag && !currentVoiceTags.includes(trimmedTag)) {
+                currentVoiceTags.push(trimmedTag);
+                updateVoiceTagDisplay();
+            }
+        }
+
+        function removeVoiceTag(tagToRemove) {
+            currentVoiceTags = currentVoiceTags.filter(tag => tag !== tagToRemove);
+            updateVoiceTagDisplay();
+        }
+
+        function updateVoiceTagDisplay() {
+            const container = document.getElementById('voiceTagContainer');
+            const input = document.getElementById('voiceTagInput');
+            
+            // Clear existing tags
+            const existingTags = container.querySelectorAll('.tag-item');
+            existingTags.forEach(tag => tag.remove());
+            
+            // Add current tags
+            currentVoiceTags.forEach(tag => {
+                const tagElement = document.createElement('div');
+                tagElement.className = 'tag-item';
+                tagElement.innerHTML = `
+                    <span>${tag}</span>
+                    <button type="button" class="tag-remove" onclick="removeVoiceTag('${tag}')">&times;</button>
+                `;
+                container.insertBefore(tagElement, input);
+            });
+        }
+
+        // Voice note form submission
+        document.getElementById('voiceNoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('voiceNoteTitle').value.trim();
+            const description = document.getElementById('voiceNoteDescription').value.trim();
+            
+            if (title && currentAudioData) {
+                const newVoiceNote = {
+                    id: Date.now(),
+                    title: title,
+                    content: description || 'Voice note',
+                    tags: [...currentVoiceTags, 'voice'],
+                    date: new Date().toISOString(),
+                    preview: description ? description.substring(0, 150) + (description.length > 150 ? '...' : '') : 'Voice note - ' + title,
+                    audio: currentAudioData,
+                    type: 'voice'
+                };
+                
+                // Save to localStorage
+                const existingNotes = JSON.parse(localStorage.getItem('notes') || '[]');
+                existingNotes.unshift(newVoiceNote);
+                localStorage.setItem('notes', JSON.stringify(existingNotes));
+                
+                // Add to UI
+                addVoiceNoteToUI(newVoiceNote);
+                
+                // Update note count
+                updateNoteCount();
+                
+                // Close modal
+                closeVoiceNoteModal();
+                
+                // Show success feedback
+                showNotification('Voice note saved successfully!');
+            }
+        });
+
+        // Add voice note to UI
+        function addVoiceNoteToUI(note) {
+            const notesGrid = document.querySelector('.notes-grid');
+            const emptyState = notesGrid.querySelector('.empty-state');
+            
+            // Remove empty state if it exists
+            if (emptyState) {
+                emptyState.remove();
+            }
+            
+            const noteCard = document.createElement('div');
+            noteCard.className = 'note-card voice-note-card';
+            noteCard.dataset.noteId = note.id;
+            
+            const tagsHTML = note.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+            const timeAgo = getTimeAgo(new Date(note.date));
+            
+            noteCard.innerHTML = `
+                <audio controls class="note-audio" preload="none">
+                    <source src="${note.audio}" type="audio/wav">
+                    Your browser does not support audio playback.
+                </audio>
+                <div class="note-header">
+                    <h3 class="note-title">${note.title}</h3>
+                    <span class="note-date">${timeAgo}</span>
+                </div>
+                <p class="note-preview">${note.preview}</p>
+                <div class="note-tags">${tagsHTML}</div>
+            `;
+            
+            notesGrid.insertBefore(noteCard, notesGrid.firstChild);
+        }
+
+        // Voice tag input handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const voiceTagInput = document.getElementById('voiceTagInput');
+            
+            if (voiceTagInput) {
+                voiceTagInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ',') {
+                        e.preventDefault();
+                        addVoiceTag(this.value);
+                        this.value = '';
+                    }
+                });
+                
+                voiceTagInput.addEventListener('blur', function() {
+                    if (this.value.trim()) {
+                        addVoiceTag(this.value);
+                        this.value = '';
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="notes-manager.js"></script>
+</body>
+</html>
